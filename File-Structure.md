@@ -10,7 +10,7 @@ For a repository to be conforming Git Guild, it must have the following file str
 | .gg/signatures/$username/ | Directory storing all signatures by the user with name $username |
 | .gg/signatures/$username/$document.gpg | The user's signature for a document i.e. charter.md |
 
-So say we have a simple repository like a website with three contributors and two roles. Our roles.csv might have content that looks like this:
+So say we have a relatively simple repository like a website with a manager, two contributors and and an arbitrator. Our roles.csv might have content that looks like this:
 
 | Name | Role | Public Key |
 |------|------|------------|
