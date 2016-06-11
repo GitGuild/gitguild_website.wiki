@@ -1,10 +1,10 @@
 # What is the Git Guild?
 
-The Git Guild is a community of developers, designers and other contributors, dedicated to open, transparent, and mutually-profitable organizational principles.
+The Git Guild is a community of developers, designers and other contributors, dedicated to open, transparent, and mutually-profitable organizational principles. This is managed through universally accessible and democratic tools of Git and PGP.
 
 # Why does the Git Guild exist?
 
-We believe that software and the specific fields of cryptography and blockchain technology have the potential to empower and enrich small teams in ways never before possible. We develop tools, methodologies, and operational principles that help innovative teams reach these goals.
+We believe that software and the specific fields of cryptography and blockchain technology have the potential to empower and enrich small teams in ways never before possible. We develop tools, methodologies, and operational principles that help innovative teams reach these goals without compromising the nature and structures of their teams.
 
 # How does a Guild operate?
 
@@ -23,6 +23,10 @@ The Git Guild is an experimental Guild that was established to develop and foste
 The primary goal of the Git Guild is to develop the tools and processes that an open source software development Guild would need. These are the basic components that are needed for more Guilds to form.
 
 The current "Dumb contract" that our team is operating with is a serial hand-off between the roles of: sales, reporter, developer, tester, documenter, maintainer. These receive pay of 5%, 5%, 60%, 20%, 5%, and 5%, respectively. For details, see the [charter](https://github.com/GitGuild/gitguild_website/wiki/Git-Guild-Charter-%28Draft%29).
+
+# Does the Git Guild share everything it produces?
+
+Yes. Our software is all released under an MIT license. Legal, operational, and other methodological documents are released under a Creative Commons license.
 
 # What projects does the Git Guild officially maintain?
 
@@ -71,6 +75,8 @@ Our specialties are:
  + Trustless applications and services
  + Market services, such as exchange, brokerage, trading
 
-# Does the Git Guild use Open Source licenses?
+# Does the Git Guild provide financing for startup projects?
 
-Yes. Our software is all released under an MIT license. Legal, operational, and other methodological documents are released under a Creative Commons license.
+Yes, and no. If your project is a technical fit, and has commercial potential, then the Git Guild may offer to finance your project with Git Guild coin (XGG). This can be spent on development of your project with qualified, peer-reviewed Git Guild contributors. For many projects, this is sufficient to reach MVP, and market validation or failure.
+
+Of course, the value paid to the contributors who build your MVP has to come from somewhere. Any XGG issued has to be in return for equal or greater value to the Git Guild. For instance, you may be asked to give up equity, pay digital tokens, or to make a revenue sharing agreement with the Git Guild.
