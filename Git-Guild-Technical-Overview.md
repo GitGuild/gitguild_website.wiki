@@ -2,7 +2,7 @@
 
 The Git Guild is a team of engineers and designers working on open source projects. So far, we have built an authentication standard, a trustless application framework, and a number of example applications focused on digital currency market access.
 
-By starting with the base of the application, our framework consistently choses a modular and peer to peer (p2p) structure. We believe that smaller, single purpose software tools have the most reusability value. Furthermore, we believe that the user experience should be paramount in any project. Users should be given control, and none of the user's information or valuables can be lost under any circumstances. This means peer to peer, and client side management of information and valuables, with the user ultimately in control.
+By starting with the base of the application, our framework consistently choses a modular and peer to peer (p2p) structure. We believe that smaller, single purpose software tools have the most reusability value. Furthermore, we believe that the user experience should be paramount in any project. Users should be given control, and none of the user's information or valuables can be lost under any circumstances. This means p2p, and client side management of information and valuables, with the user ultimately in control.
 
 Authentication needs to be done with asymetric cryptography, so no secrets are shared, and messages are provably authenticated by the user. Strong data typing with an ORM will facillitate any popular SQL database, as well as Swagger for API documentation and client development. Use Redis to send messages and cache data for processing or retransmission via http or websocket. Boom! You've got yourself a framework.
 
@@ -72,7 +72,7 @@ After months worth of research and experimentation, we decided to create a new a
 
 As we're initially designing services for a digital currency environment, Bitcoin message signing carries a number of advantages. Users can store (or generate using PBKDF2) an extended private key, which allows them to generate a number of keys for both Bitcoin and/or bitjws use. This unified keyring method will let TAPPs into many existing bitcoin wallets and services with minimal cryptographic change.
 
-![TODO Diagram of keyring]()
+![keyring](http://i.imgur.com/q41jx65.jpg)
 
 JSON Web Signatures is actually more obscure than Bitcoin. Still only a draft standard, we feel that it has the functionality we need to format and sign messages in a safe and secure manner. Our use of JWS is not typical, and their documentation refers to OpenID tokens, not our authentication standard.
 
@@ -100,7 +100,11 @@ The TAPP toolbox includes a number of helpers for generating and interpreting Sw
 
  + [bitjws-js-client](https://github.com/deginner/bitjws-js-client) A (beta) Javascript client which programs itself based on Swagger specs. Adapted for bitjws authentication.
 
-![TODO diagram showing Swagger use in TAPP framework]()
+![Swagger in TAPPs](http://i.imgur.com/Mp1bWgK.jpg)
+
+TAPP clients like bravado-bitjws and bitjws-js-client are self-programming and can work with multiple TAPPs. Just grab the spec and public key for the TAPP you wish to use, and you're ready to start making requests.
+
+![Swagger with multiple TAPPs](http://i.imgur.com/TAMRvjk.jpg)
 
 ### Database (via SQLAlchemy)
 
@@ -110,9 +114,11 @@ __stable__
 
 SQLAlchemy is a stable and well known Database manager and Object Relational Map (ORM). TAPPs use SQLAlchemy to give operators flexibility in database choices, as well as to integrate into other layers of the stack.
 
-![sqlalchemy details](http://i.imgur.com/WwsfkV6.jpg)
+![sqlalchemy details](http://i.imgur.com/ihAcmmg.jpg)
 
 [Alchemyjsonschema](https://github.com/podhmo/alchemyjsonschema) is a helpful tool that creates json schemas out of your SQLAlchemy models. This allows automatic syncronization between your data tables, ORM models, and json schemas. The json schemas are then used to generate Swagger specs, which are used by clients to construct requests and interpret responses.
+
+[Sqlalchemy-login-models](https://github.com/deginner/sqlalchemy-login-models) provides generic user and login models for SQLAlchemy and json schema. It also has a handle signature table generator in `generate_signature_class`. It is planned but unimplemented to store all important bitjws signed messages in such signature tables for all TAPPs. The data models in sqlalchemy-login-models need review, and comparisson with the needs of sponsors and partners.
 
 ### Redis
 
@@ -128,9 +134,7 @@ TAPPs use Redis for a variety of purposes, including message queue, orderbook st
 
  + [bitjws-sockjs-server](https://github.com/deginner/bitjws-sockjs-server) Will use Redis as a message queue.
 
- + [bitjws-js-client](https://github.com/deginner/bitjws-js-client) Will use Redis as a message queue.
-
-### Webosockets
+### Websockets
 
 __beta__
 
@@ -142,9 +146,23 @@ The bitjws-sockjs-server will publish websocket notifications to subscribed user
 
 Notifications will be read from a message queue, and should be able to originate from a number of publishers. At first the message queue will be AMQP and after Redis. The publishers are likely but not always going to be instances of [flask-bitjws](https://github.com/deginner/flask-bitjws) servers.
 
-![overview](http://i.imgur.com/aaVOJ6I.jpg)
+![overview](http://i.imgur.com/FT2g2nY.jpg)
+
+### Bitcore + Insight
+
+__stable__
+
+ + [Information](https://bitcore.io/)
+
+The Git Guild uses and recommends [Bitpay](http://bitpay.com)'s bitcore stack for multi-signature key management. This rich ecosystem of open source libraries and services has become an industry standard. [Colu](http://colu.com) has implemented [colored coins for Copay](http://copay.coloredcoins.org/) (bitcore UI). [Dash](http://dash.org) has also implemented the required [bitcore libs](https://github.com/andyfreer/bitcore-lib-dash), though it is not known if a public Dash Copay wallet is available.
+
+![Bitcore + cosigner Overview](http://i.imgur.com/QWH3tV2.jpg)
 
 ## TAPPs
+
+The first batch of TAPPs are all digital currency microservices. Together, these provide a complete set of market access ramps with banking, cash, digital currency on and offramps using various exchange pricing choices. Though not all of the first batch are published, the full MVP set shown below is coming very soon.
+
+![Bitcore + TAPPs Overview](http://i.imgur.com/3VipkKK.jpg)
 
 ### DeSW (De Shared Wallet)
 
@@ -158,7 +176,9 @@ De Shared Wallet aka desw is the simplest, most trusting implementation of a cry
 
 The basic functionality of a wallet will be implemented: storing, sending, and receiving assets. Additionally, transaction networks will be integrated to transfer assets outside of the desw wallet. Users should be able to control their network fees, which they are required to pay.
 
-![TODO desw standalone diagram]()
+![desw standalone diagram](http://i.imgur.com/5Pv1wKm.jpg)
+
+Since DeSW is not a "trustless" service, it is ironic that it is one of the first TAPPs to be completed. Still, machines, such as Lamassu ATMs, have need of such fully automated wallet services. Whenever possible, multiple signers should be facillitated using Bitcore.
 
 ### De Exchange Node
 
@@ -215,6 +235,14 @@ The trade-manager will communicate with cryptocurrency exchange APIs, and provid
 ![Trade Manager overview](http://i.imgur.com/lvAclOw.jpg)
 
 When completed, the trade-manager will be substitutable in any place communication with exchanges is needed. In particular, this means de-broker will have new and exciting settlement possibilities.
+
+### De Cosigner
+
+__Coming soon__
+
+An automated cosigning service to compliment bitcore or other multisignature wallet clients. Will look for 2fa (TOTP) code and other factors before deciding whether or not to cosign a transaction or bitjws request.
+
+![Bitcore + cosigner Overview](http://i.imgur.com/QWH3tV2.jpg)
 
 ## Other Projects
 
@@ -333,3 +361,43 @@ __Misc__
 
 
 ### Glossary
+
+trustless application - An application that does not require the user to trust the server. A polite application.
+
+TAPP - An application using the Git Guild application framework, which is not bad at being "trustless."
+
+digital currency - A digital token that has value and is spendable on a public blockchain.
+
+p2p - Peer to peer is the term used for services that allow users to interact directly with each other.
+
+ORM - Object Relation Managers are a method for standardizing and converting data between different types.
+
+SQL - Structured Query Language is the most popular database language in the world.
+
+API - An Application Program Interface is a set of routine definitions, protocols, and tools for building software and applications. (Wikipedia)
+
+Redis - A memory datastore and message queue.
+
+SQLAlchemy - A database client and ORM for Python.
+
+Flask - A popular web-framework written on Python.
+
+Swagger - An API description specification.
+
+websocket - A streaming API for constantly delivery of data.
+
+Issue - A way to document some task or bug that needs to be worked on
+
+Pull Request - A request to change some document(s).
+
+git - A version control system. Tracks changes to documents over time.
+
+github - A popular host for git servers. See Issues and Pull Requests
+
+CLI - Command Line Interface, a way for technical users to interact with a program
+
+JWS - JSON Web Signatures, a draft web standard
+
+broker - a digital currency asset exchange that guarantees fixed prices
+
+exchange - a digital currency asset exchange that offers limit orders
