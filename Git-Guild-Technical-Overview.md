@@ -76,7 +76,31 @@ As we're initially designing services for a digital currency environment, Bitcoi
 
 JSON Web Signatures is actually more obscure than Bitcoin. Still only a draft standard, we feel that it has the functionality we need to format and sign messages in a safe and secure manner. Our use of JWS is not typical, and their documentation refers to OpenID tokens, not our authentication standard.
 
-![TODO breakdown of a bitjws message]()
+A bitjws-compatible JWT message is not really a token, but a timestamped message with a specific audience.
+
+```
+{
+  "aud": "/api",
+  "exp": 1465950625.869843,
+  "echo": "hello"
+}
+```
+
+A bitjws-compatible JWS header will have typ JWT, alg CUSTOM-BITCOIN-SIGN, and a bitcoin address for kid.
+
+```
+{
+  "typ": "JWT",
+  "alg": "CUSTOM-BITCOIN-SIGN",
+  "kid": <bitcoin_address>
+}
+```
+
+An example of a signed and serialized (base64 encoded) bitjws message.
+
+```
+eyJhbGciOiAiQ1VTVE9NLUJJVENPSU4tU0lHTiIsICJraWQiOiAiMUc5c0NoYnlEU211QVhOVnBqdVJ3YWtUbWNIZHhLR3FwcCIsICJ0eXAiOiAiSldUIn0.eyJhdWQiOiBudWxsLCAiZWNobyI6ICJoZWxsbyIsICJleHAiOiAxNDY1OTUwNjI1Ljg2OTg0M30.SDRqV3NhdUE2TXlvczd6ck9EMmh2NC92amhkMGh6V0swNHMxNjNuSFRTNUpaeG90dk8zakNjSUROWjA2bnNlTlE3YU0rcGFrR2MzSEIydTFOZXlrNzM4PQ
+```
 
 Bitjws is in live production use by licensed financial services companies. It is a tried and tested method of authenticating API messages. As such, it has a number of libraries and packages available.
 
