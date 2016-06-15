@@ -1,10 +1,12 @@
 # Git Guild Technical Overview
 
+![Git Guild](http://i.imgur.com/1Ccz7KO.png)
+
 The Git Guild is a team of engineers and designers working on open source projects. So far, we have built an authentication standard, a trustless application framework, and a number of example applications focused on digital currency market access.
 
-By starting with the base of the application, our framework consistently choses a modular and peer to peer (p2p) structure. We believe that smaller, single purpose software tools have the most reusability value. Furthermore, we believe that the user experience should be paramount in any project. Users should be given control, and none of the user's information or valuables can be lost under any circumstances. This means p2p, and client side management of information and valuables, with the user ultimately in control.
+By starting with the base of the application, our framework consistently chooses a modular and peer to peer (p2p) structure. We believe that smaller, single purpose software tools have the most re-usability value. Furthermore, we believe that the user experience should be paramount in any project. Users should be given control, and none of the user's information or valuables can be lost under any circumstances. This means p2p, and client side management of information and valuables, with the user ultimately in control.
 
-Authentication needs to be done with asymetric cryptography, so no secrets are shared, and messages are provably authenticated by the user. Strong data typing with an ORM will facillitate any popular SQL database, as well as Swagger for API documentation and client development. Use Redis to send messages and cache data for processing or retransmission via http or websocket. Boom! You've got yourself a framework.
+Authentication needs to be done with asymetric cryptography, so no secrets are shared, and messages are provably authenticated by the user. Strong data typing with an ORM will facilitate any popular SQL database, as well as Swagger for API documentation and client development. Use Redis to send messages and cache data for processing or retransmission via http or websocket. Boom! You've got yourself a framework.
 
 Not so fast. There are many small choices and details to work out for the above to work. Most of them are described in this document, but some are still open issues. If you find any problems with this document, please contact us, open a Pull Request, or an Issue.
 
@@ -24,7 +26,7 @@ In the Git Guild, sponsors pay our members to document and resolve Issues, make 
 
 This document should give an overview of the project, including purpose, installation, usage, and organization. The main audience for this document is usually contributors to the project, so the contents are an introduction to would-be collaborators.
 
-The README document and many others use the markdown format. This human writable and readable format is used extensively by the Git Guild, and we recommend practicing it hands on with perhaps a 15 minute introduction on their [site](http://daringfireball.net/projects/markdown/). This document is also written in markdown.
+The README document and many others use the markdown format. This human writeable and readable format is used extensively by the Git Guild, and we recommend practising it hands on with perhaps a 15 minute introduction on their [site](http://daringfireball.net/projects/markdown/). This document is also written in markdown.
 
 ### Wikis
 
@@ -48,7 +50,7 @@ A design specification describes the internal operations of the program. How wil
 
 ### Git Governance
 
-Git Guild repositories are governed by voluntary charters and contracts. Contributors, maintainers, testers, reporters, and others who wish to collaborate on the project must agree to general working terms, including pay, roles, and responsibilities. To facillitate this, the Git Guild is developing a [toolset](http://github.com/gitguild/gitguild) that will make it easier for Guild members to manage their contracts, pay and other responsibilities. If a repository is under the management of a Guild, it will have a `.gg` directory with charter, contracts, and other governance documents inside.
+Git Guild repositories are governed by voluntary charters and contracts. Contributors, maintainers, testers, reporters, and others who wish to collaborate on the project must agree to general working terms, including pay, roles, and responsibilities. To facilitate this, the Git Guild is developing a [toolset](http://github.com/gitguild/gitguild) that will make it easier for Guild members to manage their contracts, pay and other responsibilities. If a repository is under the management of a Guild, it will have a `.gg` directory with charter, contracts, and other governance documents inside.
 
 ## Trustless Application (TAPP) Framework
 
@@ -116,7 +118,7 @@ Bitjws is in live production use by licensed financial services companies. It is
 
 The TAPP toolbox includes a number of helpers for generating and interpreting Swagger specs.
 
- + [alchemyjsonschema](https://github.com/podhmo/alchemyjsonschema) This helpful tool creates json schemas out of your SQLAlchemy models. This allows automatic syncronization between your data tables, ORM models, and json schemas. The json schemas are then used to generate Swagger specs, which are used by clients to construct requests and interpret responses.
+ + [alchemyjsonschema](https://github.com/podhmo/alchemyjsonschema) This helpful tool creates json schemas out of your SQLAlchemy models. This allows automatic synchronization between your data tables, ORM models, and json schemas. The json schemas are then used to generate Swagger specs, which are used by clients to construct requests and interpret responses.
 
  + [flask-swagger](https://github.com/gangverk/flask-swagger) By putting YAML-formatted Swagger spec fragments in request handler docstrings, the bulk of a Swagger spec can be automatically generated using flask-swagger.
 
@@ -140,9 +142,9 @@ SQLAlchemy is a stable and well known Database manager and Object Relational Map
 
 ![sqlalchemy details](http://i.imgur.com/ihAcmmg.jpg)
 
-[Alchemyjsonschema](https://github.com/podhmo/alchemyjsonschema) is a helpful tool that creates json schemas out of your SQLAlchemy models. This allows automatic syncronization between your data tables, ORM models, and json schemas. The json schemas are then used to generate Swagger specs, which are used by clients to construct requests and interpret responses.
+[Alchemyjsonschema](https://github.com/podhmo/alchemyjsonschema) is a helpful tool that creates json schemas out of your SQLAlchemy models. This allows automatic synchronization between your data tables, ORM models, and json schemas. The json schemas are then used to generate Swagger specs, which are used by clients to construct requests and interpret responses.
 
-[Sqlalchemy-login-models](https://github.com/deginner/sqlalchemy-login-models) provides generic user and login models for SQLAlchemy and json schema. It also has a handle signature table generator in `generate_signature_class`. It is planned but unimplemented to store all important bitjws signed messages in such signature tables for all TAPPs. The data models in sqlalchemy-login-models need review, and comparisson with the needs of sponsors and partners.
+[Sqlalchemy-login-models](https://github.com/deginner/sqlalchemy-login-models) provides generic user and login models for SQLAlchemy and json schema. It also has a handle signature table generator in `generate_signature_class`. It is planned but unimplemented to store all important bitjws signed messages in such signature tables for all TAPPs. The data models in sqlalchemy-login-models need review, and comparison with the needs of sponsors and partners.
 
 ### Redis
 
@@ -202,7 +204,7 @@ The basic functionality of a wallet will be implemented: storing, sending, and r
 
 ![desw standalone diagram](http://i.imgur.com/5Pv1wKm.jpg)
 
-Since DeSW is not a "trustless" service, it is ironic that it is one of the first TAPPs to be completed. Still, machines, such as Lamassu ATMs, have need of such fully automated wallet services. Whenever possible, multiple signers should be facillitated using Bitcore.
+Since DeSW is not a "trustless" service, it is ironic that it is one of the first TAPPs to be completed. Still, machines, such as Lamassu ATMs, have need of such fully automated wallet services. Whenever possible, multiple signers should be facilitated using Bitcore.
 
 ### De Exchange Node
 
@@ -299,7 +301,7 @@ The second component, still under construction, is De Broker. The MVP version of
 
 ### Tigo CTM stack (Lamassu-based)
 
-[Tigo CTM](https://www.facebook.com/Tigo-CTM-525533067630489/) is a Cryptocurrency Teller Machine vendor that sponsors and disributes Git Guild software.
+[Tigo CTM](https://www.facebook.com/Tigo-CTM-525533067630489/) is a Cryptocurrency Teller Machine vendor that sponsors and distributes Git Guild software.
 
 ![Tigo CTM Goal](http://i.imgur.com/C2dLvni.jpg)
 
@@ -320,7 +322,7 @@ Following conversations with [Rootstock](http://rootstock.io), the short term pl
 
 __Trustless App Framework__
 
- + [bitjws](https://github.com/deginner/bitjws) - Bitcoin message signing and JWS combined to an autentication standard similar to bitid.
+ + [bitjws](https://github.com/deginner/bitjws) - Bitcoin message signing and JWS combined to an authentication standard similar to bitid.
 
  + [flask-bitjws](https://github.com/deginner/flask-bitjws) - A flask plugin for creating bitjws and swagger powered API servers. The standard Git Guild http server.
 
