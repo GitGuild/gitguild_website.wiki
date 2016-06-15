@@ -26,7 +26,7 @@ The current "Dumb contract" that our team is operating with is a serial hand-off
 
 # Does the Git Guild share everything it produces?
 
-Yes. Our software is all released under an MIT license. Legal, operational, and other methodological documents are released under a Creative Commons license.
+Yes. Our software is all released under a MIT license. Legal, operational, and other methodological documents are released under a Creative Commons license.
 
 # What projects does the Git Guild officially maintain?
 
@@ -51,12 +51,12 @@ Yes. Our software is all released under an MIT license. Legal, operational, and 
 Yes, we support and are supported by the following projects and more.
 
  + [Coinapult](https://coinapult.com)
- + [Dash](https://dash.com)
+ + [Dash](https://dash.org)
  + [Bitt](https://bitt.com)
  + [Crypto Capital](https://cryptocapital.co)
  + [Tigo CTM](http://tigoctm.com)
  + [200 Social](http://200social.com)
- + [Priticity](http://tigoctm.com)
+ + [Priticity](http://www.priticity.com/)
  + [Founder Institute Panama City 2016](http://fi.co/?target=panama_city)
 
 # Can I become a Git Guild member?
