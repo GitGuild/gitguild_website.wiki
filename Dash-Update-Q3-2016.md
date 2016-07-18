@@ -55,7 +55,7 @@ Details: https://github.com/GitGuild/gitguild_website/wiki/Git-Guild-Technical-O
 
 Today we're happy to announce the merging of the [Dash](https://github.com/GitGuild/lamassu-machine) and [Ethereum](https://github.com/lamassu/lamassu-machine/tree/two-way-eth) code bases authored by our team and Lamassu respectively. Though the process is still technically challenging, Lamassu operators will be able to add Dash support side by side with Bitcoin and Ethereum. We hope to ease the user experience over time, but are committed to not moving ahead of Lamassu on this fork, to stay as close to their official stack as possible.
 
-After an initial release with Dashd and Poloniex, Lamassu surprised us by releasing a Ethereum branch. Though this was announced with a press release and much fanfare, it is important to note that the ETH branch is still beta, and has not been merged to the Lamassu master. Due to this uncertainty, our team is now developing 1-2 months behind lamassu's ETH branches.
+After an initial release with Dashd and Poloniex, Lamassu surprised us by releasing a Ethereum branch. Though this was announced with a press release and much fanfare, it is important to note that the ETH branch is still alpha, and has not been merged to the Lamassu master. Due to this uncertainty, our team is now developing 1-2 months behind lamassu's ETH branches.
 
 ##### Tigo CTM launch
 
